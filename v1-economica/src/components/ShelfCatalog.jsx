@@ -5,8 +5,8 @@ import {
   SlatePriceTag,
   WoodenShelfPlank,
 } from './WoodenShelf';
-import { WhatsAppIcon } from './WhatsAppIcon';
 import { ProductOptionsModal } from './ProductOptionsModal';
+import { ShoppingBag } from 'lucide-react';
 
 function ShelfProductCard({ item, onSelect }) {
   const minPrice = Math.min(...(item.sizes?.map((s) => s.price) || [item.price || 0]));
@@ -22,9 +22,9 @@ function ShelfProductCard({ item, onSelect }) {
           onSelect(item);
         }
       }}
-      className="group relative flex flex-col items-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8D4B20] rounded-2xl p-2 transition-transform duration-200 hover:-translate-y-1"
+      className="group relative flex flex-col items-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8D4B20] rounded-2xl px-2 pt-2 pb-1 transition-transform duration-200 hover:-translate-y-1"
     >
-      {/* Parte superior sobre la repisa */}
+      {/* Producto silueta limpia apoyado directamente sobre el estante */}
       <div className="relative z-20 flex flex-col items-center w-full">
         {item.badge && (
           <div className="absolute -top-1 right-2 sm:right-3 z-30 transition-transform duration-300 group-hover:scale-105">
@@ -32,12 +32,12 @@ function ShelfProductCard({ item, onSelect }) {
           </div>
         )}
 
-        <div className="relative flex items-end justify-center h-40 sm:h-44 lg:h-48 w-full">
+        <div className="relative flex items-end justify-center h-44 sm:h-48 lg:h-52 w-full">
           <img
             src={item.image}
             alt={item.name}
             loading="lazy"
-            className="studio-blend-mask max-h-full w-auto max-w-[88%] object-contain object-bottom -mb-2 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="max-h-full w-auto max-w-[90%] object-contain object-bottom -mb-1.5 drop-shadow-[0_12px_14px_rgba(43,24,16,0.28)] transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
         </div>
 
@@ -46,7 +46,7 @@ function ShelfProductCard({ item, onSelect }) {
         </div>
       </div>
 
-      {/* Repisa individual limpia en móvil/tablet; en desktop se comparte la repisa de fila */}
+      {/* Repisa individual en móvil/tablet; en desktop se comparte la repisa de fila */}
       <div className="w-full lg:hidden">
         <WoodenShelfPlank anchorName={`shelf-card-${item.id}`} />
       </div>
@@ -60,15 +60,15 @@ function ShelfProductCard({ item, onSelect }) {
           </p>
         )}
         <span className="mt-2.5 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#24B858] px-4 py-2 text-xs font-bold text-white shadow-sm group-hover:bg-[#1D9E4A]">
-          <span>Ver tamaños y pedir</span>
-          <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+          <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+          <span>Elegir tamaño</span>
         </span>
       </div>
     </div>
   );
 }
 
-export function ShelfCatalog() {
+export function ShelfCatalog({ cartCount, onAddToCart, onOpenCart }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   return (
@@ -130,8 +130,8 @@ export function ShelfCatalog() {
                     }}
                     className="mt-2.5 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#24B858] px-4 py-1.5 text-[13px] font-bold text-white shadow-sm transition-[background-color,transform] duration-200 hover:bg-[#1D9E4A] active:scale-[0.98] cursor-pointer"
                   >
-                    <span>Elegir tamaño y pedir</span>
-                    <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                    <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                    <span>Elegir tamaño y agregar</span>
                   </button>
                 </div>
               ))}
@@ -140,9 +140,12 @@ export function ShelfCatalog() {
         </div>
       ))}
 
-      {/* Modal interactivo con tamaños, variedades, cantidad y WhatsApp */}
+      {/* Modal interactivo con tamaños, variedades, cantidad y Carrito */}
       <ProductOptionsModal
         product={selectedProduct}
+        cartCount={cartCount}
+        onAddToCart={onAddToCart}
+        onOpenCart={onOpenCart}
         onClose={() => setSelectedProduct(null)}
       />
     </section>

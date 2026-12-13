@@ -1,17 +1,25 @@
 import React, { useEffect, useState } from 'react';
-import { Minus, Plus, X } from 'lucide-react';
+import { Check, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import { STORE_CONFIG, buildProductWhatsAppUrl } from '../config';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-export function ProductOptionsModal({ product, onClose }) {
+export function ProductOptionsModal({
+  product,
+  cartCount = 0,
+  onAddToCart,
+  onOpenCart,
+  onClose,
+}) {
   const [variantIdx, setVariantIdx] = useState(0);
   const [sizeIdx, setSizeIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [justAdded, setJustAdded] = useState(false);
 
   useEffect(() => {
     setVariantIdx(0);
     setSizeIdx(0);
     setQuantity(1);
+    setJustAdded(false);
   }, [product?.id]);
 
   useEffect(() => {
@@ -38,9 +46,23 @@ export function ProductOptionsModal({ product, onClose }) {
     quantity,
   });
 
+  const handleAddToCart = () => {
+    onAddToCart?.({
+      key: `${product.id}-${activeVariant?.id || 'base'}-${activeSize.id}`,
+      productId: product.id,
+      name: product.name,
+      variantLabel: activeVariant?.label || null,
+      sizeLabel: activeSize.label,
+      unitPrice: activeSize.price,
+      quantity,
+      image: displayImage,
+    });
+    setJustAdded(true);
+  };
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2B1810]/60 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-[#2B1810]/60 backdrop-blur-[2px] p-0 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -59,13 +81,13 @@ export function ProductOptionsModal({ product, onClose }) {
           <X className="w-4 h-4" />
         </button>
 
-        {/* Imagen + Cabecera */}
+        {/* Imagen recorte limpio + Cabecera */}
         <div className="flex items-center gap-3.5 pr-8">
-          <div className="h-20 w-24 sm:h-24 sm:w-28 rounded-2xl overflow-hidden bg-[#FAF3E0] border border-[#D8B982]/60 shrink-0">
+          <div className="h-24 w-24 sm:h-24 sm:w-28 rounded-2xl bg-[#FAF3E0] border border-[#D8B982]/60 p-2 flex items-center justify-center shrink-0">
             <img
               src={displayImage}
               alt={product.name}
-              className="h-full w-full object-cover"
+              className="max-h-full max-w-full object-contain drop-shadow-[0_4px_8px_rgba(43,24,16,0.22)]"
             />
           </div>
           <div className="min-w-0">
@@ -99,7 +121,10 @@ export function ProductOptionsModal({ product, onClose }) {
                   <button
                     key={v.id}
                     type="button"
-                    onClick={() => setVariantIdx(idx)}
+                    onClick={() => {
+                      setVariantIdx(idx);
+                      setJustAdded(false);
+                    }}
                     className={`rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer ${
                       selected
                         ? 'border-[#3B1E0E] bg-[#3B1E0E] text-[#FFFDF7]'
@@ -126,7 +151,10 @@ export function ProductOptionsModal({ product, onClose }) {
                 <button
                   key={s.id}
                   type="button"
-                  onClick={() => setSizeIdx(idx)}
+                  onClick={() => {
+                    setSizeIdx(idx);
+                    setJustAdded(false);
+                  }}
                   className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-bold transition-colors cursor-pointer ${
                     selected
                       ? 'border-[#1D9E4A] bg-[#24B858]/15 text-[#113D20]'
@@ -178,18 +206,50 @@ export function ProductOptionsModal({ product, onClose }) {
           </div>
         </div>
 
-        {/* CTA WhatsApp */}
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#24B858] hover:bg-[#1D9E4A] px-5 py-3 text-sm font-extrabold text-white shadow-md transition-colors active:scale-[0.98]"
+        {/* Botón principal: Agregar al carrito */}
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#24B858] hover:bg-[#1D9E4A] px-5 py-3 text-sm font-extrabold text-white shadow-md transition-colors active:scale-[0.98] cursor-pointer"
         >
-          <WhatsAppIcon className="w-4 h-4 shrink-0" />
+          <ShoppingBag className="w-4 h-4 shrink-0" />
           <span>
-            Pedir por WhatsApp ({STORE_CONFIG.CURRENCY} {total})
+            Agregar al carrito ({STORE_CONFIG.CURRENCY} {total})
           </span>
-        </a>
+        </button>
+
+        {/* Confirmación agregada + link rápido al carrito */}
+        {justAdded && (
+          <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#24B858]/15 border border-[#24B858]/40 px-3.5 py-2 text-xs font-bold text-[#113D20]">
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="w-4 h-4 text-[#1D9E4A]" />
+              <span>Agregado al carrito</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenCart?.();
+              }}
+              className="underline font-extrabold hover:text-[#2B1810] cursor-pointer"
+            >
+              Ver carrito ({cartCount}) →
+            </button>
+          </div>
+        )}
+
+        {/* Opción secundaria: envío directo inmediato de este único ítem */}
+        <div className="mt-2.5 text-center">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#7C4823] hover:text-[#2B1810] underline"
+          >
+            <WhatsAppIcon className="w-3.5 h-3.5 text-[#24B858]" />
+            <span>O pedir solo este producto por WhatsApp</span>
+          </a>
+        </div>
       </div>
     </div>
   );

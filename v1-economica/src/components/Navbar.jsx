@@ -1,6 +1,6 @@
 import React from 'react';
-import { STORE_CONFIG, buildWhatsAppUrl } from '../config';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { ShoppingBag } from 'lucide-react';
+import { STORE_CONFIG } from '../config';
 
 const NAV_LINKS = [
   { href: '#quesos', label: 'Quesos' },
@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { href: '#combos', label: 'Combos' },
 ];
 
-export function Navbar() {
+export function Navbar({ cartCount = 0, onOpenCart }) {
   return (
     <header className="sticky top-0 z-40 w-full bg-[#FDFBF6]/95 backdrop-blur-sm border-b border-[#D8B982]/80 shadow-sm">
       <nav
@@ -66,16 +66,14 @@ export function Navbar() {
             <span className="sm:hidden text-[#FFFDF7]/90 font-bold">3D</span>
           </a>
 
-          <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#24B858] px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-white whitespace-nowrap shadow-sm transition-[background-color,transform] duration-200 hover:bg-[#1D9E4A] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B1810]"
+          <button
+            type="button"
+            onClick={onOpenCart}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#24B858] hover:bg-[#1D9E4A] px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-white whitespace-nowrap shadow-sm transition-colors active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B1810]"
           >
-            <span className="hidden sm:inline">Pedir por WhatsApp</span>
-            <span className="sm:hidden">Pedir</span>
-            <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-          </a>
+            <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span>Mi pedido ({cartCount})</span>
+          </button>
         </div>
       </nav>
 

@@ -53,21 +53,7 @@
     0 6px 10px -4px rgba(43, 24, 16, 0.22);
 }
 
-/* Difuminado elíptico suave de bordes para integrar sin costuras cada producto en #EAE2D5 */
-.studio-blend-mask {
-  -webkit-mask-image: radial-gradient(
-    ellipse 48% 52% at 50% 60%,
-    #000 58%,
-    rgba(0, 0, 0, 0.65) 78%,
-    transparent 98%
-  );
-  mask-image: radial-gradient(
-    ellipse 48% 52% at 50% 60%,
-    #000 58%,
-    rgba(0, 0, 0, 0.65) 78%,
-    transparent 98%
-  );
-}
+/* Espaciado limpio bajo CSS tokens */
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
