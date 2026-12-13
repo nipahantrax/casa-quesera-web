@@ -5,8 +5,8 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 export function BottomCounterFooter() {
   return (
     <footer id="pedidos" className="relative z-[5] w-full">
-      {/* Mesón inferior de madera donde reposa el queso derretido */}
-      <div data-cheese-anchor="bottom" className="w-full">
+      {/* Mesón inferior decorativo de madera */}
+      <div className="w-full">
         <div className="h-3 sm:h-4 w-full wood-plank-top" />
         <div className="h-6 sm:h-8 w-full wood-plank-front border-t border-[#D8B282]/35 shadow-inner" />
       </div>

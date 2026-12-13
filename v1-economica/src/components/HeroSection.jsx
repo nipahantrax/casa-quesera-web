@@ -83,7 +83,7 @@ export function HeroSection() {
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
               </a>
               <a
-                href="#combos-mobile"
+                href="#combos"
                 className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg border border-[#7C4823]/45 bg-[#FBF6EC] px-5 py-2.5 text-sm font-semibold text-[#2B1810]"
               >
                 Ver Combos Tentadores
@@ -101,11 +101,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Mesón / barra de madera divisoria del Hero (z-[5] para que la cascada z-20 derrame encima) */}
-      <div
-        data-cheese-anchor="hero"
-        className="relative z-[5] w-full"
-      >
+      {/* Mesón / barra de madera divisoria del Hero */}
+      <div className="relative z-[5] w-full">
         <div className="h-2.5 sm:h-3 w-full wood-plank-top" />
         <div className="h-5 sm:h-7 w-full wood-plank-front shelf-shadow border-t border-[#D8B282]/35" />
       </div>

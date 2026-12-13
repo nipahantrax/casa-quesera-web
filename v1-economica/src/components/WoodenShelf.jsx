@@ -1,8 +1,13 @@
 import React, { useId } from 'react';
 
-export function SlatePriceTag({ currency, price }) {
+export function SlatePriceTag({ currency, price, prefix = 'Desde' }) {
   return (
-    <div className="inline-flex items-center justify-center rounded-[4px] bg-[#2D2E30] border border-[#685D51] px-2.5 py-1 shadow-md">
+    <div className="inline-flex items-center gap-1 rounded-[4px] bg-[#2D2E30] border border-[#685D51] px-2.5 py-1 shadow-md">
+      {prefix && (
+        <span className="text-[10px] font-semibold uppercase tracking-wide text-[#F7B538]">
+          {prefix}
+        </span>
+      )}
       <span className="text-xs sm:text-sm font-bold tracking-tight text-[#FFFDF7] tabular-nums whitespace-nowrap">
         {currency} {price}
       </span>

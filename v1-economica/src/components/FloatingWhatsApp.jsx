@@ -4,7 +4,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function FloatingWhatsApp() {
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30">
       <a
         href={buildWhatsAppUrl()}
         target="_blank"
