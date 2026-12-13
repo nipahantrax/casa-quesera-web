@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --wall-cream: #EAE2D5;
+    --wall-cream-deep: #E7DFD2;
+    --nav-cream: #FDFBF6;
+    --ink-espresso: #2B1810;
+    --ink-caramel: #7C4823;
+    --cheese-gold: #F4A236;
+    --cheese-bright: #FFE082;
+    --wa-green: #24B858;
+    --wa-green-hover: #1D9E4A;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #EAE2D5;
+    color: #2B1810;
+    scroll-behavior: smooth;
+  }
+}
+
+.font-serif-hero {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-script-slogan {
+  font-family: 'Lobster Two', Georgia, serif;
+  font-style: italic;
+}
+
+/* Textura realista horizontal de madera de roble */
+.wood-plank-top {
+  background: linear-gradient(180deg, #CCA377 0%, #B48352 58%, #98673A 100%);
+}
+
+.wood-plank-front {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(62, 33, 12, 0.08) 0px,
+      rgba(62, 33, 12, 0.08) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #A97748 0%, #8E5E33 48%, #704420 90%, #4A2B11 100%);
+}
+
+.shelf-shadow {
+  box-shadow:
+    0 16px 24px -8px rgba(43, 24, 16, 0.34),
+    0 6px 10px -4px rgba(43, 24, 16, 0.22);
+}
+
+/* Difuminado elíptico suave de bordes para integrar sin costuras cada producto en #EAE2D5 */
+.studio-blend-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 48% 52% at 50% 60%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 78%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 48% 52% at 50% 60%,
+    #000 58%,
+    rgba(0, 0, 0, 0.65) 78%,
+    transparent 98%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cq-cream: #FFFDF7;
+    --cq-warm: #FAF0DC;
+    --cq-espresso: #3B1E0E;
+    --cq-gold: #F4A236;
+    --cq-gold-bright: #F7B538;
+    --cq-caramel: #8D4B20;
+    --cq-wa: #25D366;
+    --cq-wa-hover: #1EBE5D;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display-serif {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Superficie cálida translúcida SIN backdrop-filter ni box-shadow negativo
+   para evitar rectángulos grises en compositores WebView/Chromium */
+.glass-warm {
+  background: rgba(255, 250, 240, 0.96);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  outline: 1px solid rgba(59, 30, 14, 0.14);
+}
+
+.glass-pill {
+  background: rgba(255, 250, 240, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  outline: 1px solid rgba(59, 30, 14, 0.14);
+}
+
+/* Onda expansiva dorada para hotspots del mercado */
+@keyframes hotspotPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-hotspot-ring {
+  animation: hotspotPulseRing 2.2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(141, 75, 32, 0.28);
+  border-radius: 9999px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hotspot-ring {
+    animation: none;
+  }
+}
