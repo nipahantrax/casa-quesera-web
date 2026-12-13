@@ -548,10 +548,10 @@ function CubicCameraRig({
     let vShift = 0.28;
 
     if (layoutMode === 'mobile') {
-      backDist = 5.4;
-      fov = 62;
-      uShift = zone === 'yogures' ? 0.55 : 0;
-      vShift = -1.35;
+      backDist = 6.0;
+      fov = 66;
+      uShift = zone === 'yogures' ? 0.35 : 0;
+      vShift = -1.4;
     } else if (layoutMode === 'tablet-portrait') {
       backDist = 4.6;
       fov = 55;

@@ -65,11 +65,11 @@ export function ProductSelectorPanel({
   const isCompactLandscape = layoutMode === 'compact-landscape';
 
   const containerClasses = isTabletSheet
-    ? 'left-1/2 -translate-x-1/2 bottom-16 w-[min(92vw,580px)] max-h-[43dvh] p-4'
+    ? 'left-1/2 -translate-x-1/2 bottom-16 w-[min(92vw,580px)] max-h-[44dvh] p-4'
     : isMobileSheet
-    ? 'inset-x-2.5 bottom-16 max-h-[45dvh] p-3'
+    ? 'inset-x-2.5 bottom-16 max-h-[49dvh] p-2.5'
     : isCompactLandscape
-    ? 'left-3 top-14 bottom-14 w-[275px] p-3'
+    ? 'left-3 top-[4.25rem] bottom-3 w-[275px] p-3'
     : 'left-4 lg:left-6 top-20 w-[315px] xl:w-[354px] max-h-[calc(100dvh-96px)] p-4';
 
   return (
@@ -224,7 +224,7 @@ export function ProductSelectorPanel({
             <div className="flex flex-col">
               {/* Selector de Sabores / Variantes */}
               {product.variants.length > 1 && (
-                <div className={isTabletSheet ? 'mt-0' : 'mt-2 shrink-0'}>
+                <div className={isTabletSheet ? 'mt-0' : 'mt-1.5 sm:mt-2 shrink-0'}>
                   <p className="text-[10px] font-bold uppercase tracking-wide text-[#8D4B20] mb-1">
                     {product.variantsLabel}
                   </p>
@@ -259,7 +259,7 @@ export function ProductSelectorPanel({
               )}
 
               {/* Selector de Tamaño / Presentación */}
-              <div className={isTabletSheet && product.variants.length <= 1 ? 'mt-0' : 'mt-2 shrink-0'}>
+              <div className={isTabletSheet && product.variants.length <= 1 ? 'mt-0' : 'mt-1.5 sm:mt-2 shrink-0'}>
                 <p className="text-[10px] font-bold uppercase tracking-wide text-[#8D4B20] mb-1">
                   {product.sizesLabel}
                 </p>
@@ -300,7 +300,7 @@ export function ProductSelectorPanel({
               </div>
 
               {/* Control de Cantidad + Botón principal */}
-              <div className="mt-2 flex items-center justify-between shrink-0">
+              <div className="mt-1.5 sm:mt-2 flex items-center justify-between shrink-0">
                 <span className="text-xs font-bold text-[#3B1E0E]">Cantidad</span>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#8D4B20]/20 p-0.5">
                   <button
@@ -328,7 +328,7 @@ export function ProductSelectorPanel({
               <button
                 type="button"
                 onClick={handleAdd}
-                className="mt-2.5 inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] border border-[#199E4B] px-3.5 py-2 text-xs xl:text-sm font-extrabold text-[#082613] transition-colors duration-200 active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1E0E]"
+                className="mt-2 sm:mt-2.5 inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] border border-[#199E4B] px-3.5 py-2 text-xs xl:text-sm font-extrabold text-[#082613] transition-colors duration-200 active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1E0E]"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>
